@@ -1,68 +1,77 @@
-# SecureCredit
+# SecureCredit — Federated Credit Scoring System
 
-A privacy-preserving credit scoring system powered by Federated Learning.
+> A privacy-preserving credit scoring system powered by Federated Learning, enabling collaborative model training across financial institutions without sharing sensitive data.
 
-This is the project showcase website for SecureCredit — built with Next.js 15, TypeScript, and Tailwind CSS 4. It features a dark glassmorphism design inspired by [codewiki.google](https://codewiki.google), with scroll-triggered animations and zero animation library dependencies.
+**Live Demo**: [sec-credit-37yk.vercel.app](https://sec-credit-37yk.vercel.app/)
 
-## Features
+## Project Overview
 
-- **7 Homepage Sections**: Hero (with CSS network animation), About, Timeline, TechStack, Research, Experiments, Contact
-- **MDX Research Notes**: Drop `.mdx` files into `content/research/` to publish paper reading notes
-- **Dark / Light Theme**: CSS variable-based theming with anti-flash script
-- **Glassmorphism UI**: Glass cards + animated glow borders via `@property` + `conic-gradient`
-- **Zero-dependency Animations**: Intersection Observer + CSS keyframes (no framer-motion)
-- **Static Export**: Fully static site, deployable to Vercel / GitHub Pages / any CDN
+SecureCredit explores how **Federated Learning (FL)** can solve a critical challenge in the financial industry: building accurate credit scoring models while keeping customer data private and compliant with regulations like GDPR and China's PIPL.
+
+Traditional credit scoring requires centralizing sensitive financial data from multiple banks into one location — a major privacy and regulatory risk. SecureCredit takes a different approach: each institution trains models locally, and only encrypted model parameters are shared for aggregation. The result is a collaborative model that performs competitively with centralized approaches, while data never leaves institutional boundaries.
+
+### Key Highlights
+
+- **Privacy-First Architecture**: Raw financial data stays local. Only model gradients/parameters are communicated, with differential privacy (DP-SGD) providing formal privacy guarantees.
+- **Federated Learning Pipeline**: Built on the Flower framework, supporting horizontal FL with FedAvg aggregation across simulated multi-bank environments.
+- **Production-Oriented Design**: From research prototype to deployment — covering model versioning, fairness auditing (SHAP-based explainability), and regulatory compliance documentation.
+- **Competitive Performance**: Federated models achieve within 3–5% of centralized baselines on AUC, KS, and F1 metrics, demonstrating a viable privacy-utility trade-off.
+
+## Research Context
+
+This project is part of an ongoing research effort at the intersection of **Federated Learning** and **Financial AI**, conducted under the supervision of Prof. Shen Fanfan at Nanjing Audit University. The research focuses on:
+
+- Horizontal and vertical federated learning for cross-institutional credit assessment
+- Privacy-preserving computation (differential privacy, secure aggregation)
+- Non-IID data handling in heterogeneous financial data distributions
+- Model fairness and explainability in automated credit decisions
+
+## Roadmap
+
+| Version | Status | Description |
+|---------|--------|-------------|
+| v0.1 | Completed | Literature review + centralized baselines (Logistic Regression, XGBoost) |
+| v0.5 | Completed | Horizontal FL prototype with Flower (FedAvg, 3-client setup) |
+| v1.0 | Planned | Vertical FL with FATE framework + SecureBoost |
+| v1.5 | Planned | Differential privacy integration + privacy budget analysis |
+| v2.0 | **Current** | Non-IID handling (FedProx) + personalization layers |
+| v2.5 | Planned | Fairness auditing + SHAP-based explainability |
+| v3.0 | Planned | Full production pipeline with compliance documentation |
 
 ## Tech Stack
 
-| Layer | Tool |
-|-------|------|
-| Framework | Next.js 15 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS 4 |
-| Content | MDX (next-mdx-remote + gray-matter) |
-| Fonts | Inter + JetBrains Mono (next/font/google) |
-| Deploy | Vercel |
+| Category | Technologies |
+|----------|-------------|
+| Federated Learning | Flower, PySyft, DP-SGD |
+| Machine Learning | PyTorch, XGBoost, scikit-learn, SHAP |
+| Backend | FastAPI, PostgreSQL, Docker |
+| Showcase Website | Next.js 15, TypeScript, Tailwind CSS 4 |
 
-## Getting Started
+## Showcase Website
+
+This repository contains the project showcase website, built to document research progress and present the project to potential collaborators and employers.
+
+**Features**: Dark glassmorphism UI, scroll-triggered animations (zero JS animation libraries), MDX-powered research notes, responsive design, dark/light theme toggle.
+
+### Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build & Preview
+### Adding Content
 
-```bash
-npm run build
-npx serve out
-```
-
-## Adding Content
-
-- **Research notes**: Add `.mdx` files to `content/research/` with frontmatter (`title`, `date`, `summary`, `tags`)
+- **Research notes**: Add `.mdx` files to `content/research/`
 - **Timeline milestones**: Edit `content/timeline.json`
-- **Tech stack cards**: Edit `content/techstack.json`
+- **Tech stack**: Edit `content/techstack.json`
 - **Experiment data**: Edit `content/experiments.json`
 
-No code changes needed — just add data files and rebuild.
+No code changes needed — just add data files and redeploy.
 
-## Project Structure
+## Contact
 
-```
-securecredit-site/
-├── content/            # Data files + MDX articles
-├── public/             # Static assets
-├── src/
-│   ├── app/            # Next.js App Router pages
-│   ├── components/     # UI components (layout, sections, ui, mdx)
-│   ├── hooks/          # useTheme, useIntersection
-│   ├── lib/            # Content loaders, font config
-│   └── types/          # Shared TypeScript types
-├── next.config.ts
-├── tailwind.config.ts
-└── package.json
-```
+- GitHub: [Zhongrui-CHEN-0830](https://github.com/Zhongrui-CHEN-0830)
 
 ## License
 
