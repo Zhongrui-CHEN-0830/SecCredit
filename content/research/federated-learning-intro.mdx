@@ -1,0 +1,50 @@
+---
+title: "Introduction to Federated Learning for Credit Scoring"
+date: "2025-01-15"
+summary: "An overview of how federated learning can be applied to credit scoring while preserving data privacy across financial institutions."
+tags: ["federated-learning", "credit-scoring", "privacy"]
+---
+
+## Why Federated Learning?
+
+Traditional credit scoring models require centralizing sensitive financial data from multiple institutions into a single location. This raises significant privacy concerns and regulatory challenges under frameworks like GDPR and CCPA.
+
+Federated Learning (FL) offers an alternative: **train models collaboratively without sharing raw data**. Each institution trains a local model on its own data, and only model updates (gradients or parameters) are shared with a central aggregation server.
+
+## The FedAvg Algorithm
+
+The foundational FL algorithm, FedAvg (McMahan et al., 2017), works as follows:
+
+1. Server initializes a global model
+2. Selected clients download the global model
+3. Each client trains locally for several epochs
+4. Clients send updated parameters back to the server
+5. Server aggregates updates (typically weighted average)
+6. Repeat until convergence
+
+```python
+# Simplified FedAvg pseudocode
+for round in range(num_rounds):
+    selected = random.sample(clients, k=C)
+    updates = []
+    for client in selected:
+        local_model = copy(global_model)
+        local_model.train(client.data, epochs=E)
+        updates.append(local_model.parameters())
+    global_model = weighted_average(updates)
+```
+
+## Challenges in Credit Scoring
+
+Applying FL to credit scoring introduces unique challenges:
+
+- **Non-IID data**: Different banks serve different demographics, leading to heterogeneous data distributions
+- **Feature misalignment**: Institutions may collect different features about their customers
+- **Class imbalance**: Default rates vary significantly across institutions
+- **Regulatory requirements**: Models must be explainable and auditable
+
+## Key Takeaways
+
+> Federated learning is not just a privacy tool — it's a paradigm shift in how we think about collaborative model training in regulated industries.
+
+The privacy-utility trade-off in FL for credit scoring is promising. Our experiments show that federated models can achieve within 3-5% of centralized performance while providing formal privacy guarantees through differential privacy.

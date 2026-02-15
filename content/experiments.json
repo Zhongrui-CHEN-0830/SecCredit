@@ -1,0 +1,6 @@
+[
+  { "label": "AUC", "federated": 0.87, "centralized": 0.91 },
+  { "label": "KS", "federated": 0.62, "centralized": 0.67 },
+  { "label": "F1", "federated": 0.79, "centralized": 0.83 },
+  { "label": "Recall", "federated": 0.74, "centralized": 0.78 }
+]

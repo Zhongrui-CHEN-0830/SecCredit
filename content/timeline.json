@@ -1,0 +1,45 @@
+[
+  {
+    "version": "v0.1",
+    "date": "2024-09",
+    "title": "Project Inception",
+    "description": "Literature review on federated learning for financial applications. Initial problem formulation and dataset exploration."
+  },
+  {
+    "version": "v0.5",
+    "date": "2024-12",
+    "title": "Baseline Models",
+    "description": "Centralized logistic regression and XGBoost baselines on credit scoring datasets. Established evaluation metrics (AUC, KS, F1)."
+  },
+  {
+    "version": "v1.0",
+    "date": "2025-03",
+    "title": "Federated Prototype",
+    "description": "First FedAvg implementation with Flower framework. 3-client horizontal FL setup with IID data partitioning."
+  },
+  {
+    "version": "v1.5",
+    "date": "2025-06",
+    "title": "Privacy Layer",
+    "description": "Integrated differential privacy (DP-SGD) and secure aggregation. Privacy budget analysis with varying epsilon values."
+  },
+  {
+    "version": "v2.0",
+    "date": "2025-09",
+    "title": "Non-IID Handling",
+    "description": "Addressed data heterogeneity with FedProx and personalization layers. Improved convergence on non-IID credit data distributions.",
+    "current": true
+  },
+  {
+    "version": "v2.5",
+    "date": "2026-01",
+    "title": "Fairness & Explainability",
+    "description": "Bias auditing across federated clients. SHAP-based feature attribution for model interpretability in credit decisions."
+  },
+  {
+    "version": "v3.0",
+    "date": "2026-06",
+    "title": "Production Pipeline",
+    "description": "End-to-end FL pipeline with model versioning, A/B testing framework, and regulatory compliance documentation."
+  }
+]

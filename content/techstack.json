@@ -1,0 +1,14 @@
+[
+  { "name": "Flower", "category": "fl", "description": "Federated learning framework for scalable FL experiments" },
+  { "name": "PySyft", "category": "fl", "description": "Privacy-preserving ML with secure computation primitives" },
+  { "name": "DP-SGD", "category": "fl", "description": "Differentially private stochastic gradient descent" },
+  { "name": "PyTorch", "category": "ml", "description": "Deep learning framework for model development" },
+  { "name": "XGBoost", "category": "ml", "description": "Gradient boosting for tabular credit scoring baselines" },
+  { "name": "scikit-learn", "category": "ml", "description": "Classical ML algorithms and evaluation utilities" },
+  { "name": "SHAP", "category": "ml", "description": "Model interpretability via Shapley value explanations" },
+  { "name": "FastAPI", "category": "backend", "description": "High-performance API for model serving endpoints" },
+  { "name": "PostgreSQL", "category": "backend", "description": "Relational database for experiment metadata" },
+  { "name": "Docker", "category": "backend", "description": "Containerized FL client and server deployment" },
+  { "name": "Next.js", "category": "frontend", "description": "React framework for this showcase website" },
+  { "name": "Tailwind CSS", "category": "frontend", "description": "Utility-first CSS for rapid UI development" }
+]
